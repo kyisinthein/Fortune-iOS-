@@ -1,0 +1,2 @@
+export const IOS_ADMOB_APP_ID = 'ca-app-pub-6368412009992703~8480495940';
+export const BANNER_AD_UNIT_ID = 'ca-app-pub-6368412009992703/3930984649';

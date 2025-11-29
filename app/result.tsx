@@ -1,8 +1,11 @@
 import { IconSymbol } from '@/components/ui/icon-symbol';
-import Constants from 'expo-constants';
+ 
+import { BANNER_AD_UNIT_ID } from '@/constants/ads';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import React, { useState } from 'react';
-import { ActivityIndicator, SafeAreaView, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { ActivityIndicator, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { BannerAd, BannerAdSize } from 'react-native-google-mobile-ads';
+import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 // Banner ads are only available in dev/prod builds; Expo Go shows placeholder
 
 type Gender = 'male' | 'female';
@@ -94,9 +97,7 @@ export default function ResultScreen() {
   }
 
   const isBusy = loading !== 'none';
-  const bannerUnitId = process.env.EXPO_PUBLIC_ADMOB_BANNER_ID || 'ca-app-pub-3940256099942544/6300978111';
-  const canShowBanner = Constants.appOwnership !== 'expo';
-  const GoogleAds: any = canShowBanner ? require('react-native-google-mobile-ads') : null;
+  const insets = useSafeAreaInsets();
 
   return (
     <SafeAreaView style={styles.root}>
@@ -156,16 +157,8 @@ export default function ResultScreen() {
           </View>
         )}
 
-        <View style={styles.bannerContainer}>
-          <View style={styles.bannerInner}>
-            {canShowBanner && GoogleAds ? (
-              <GoogleAds.BannerAd unitId={bannerUnitId} size={GoogleAds.BannerAdSize.ADAPTIVE_BANNER} requestOptions={{ requestNonPersonalizedAdsOnly: true }} />
-            ) : (
-              <View style={styles.banner}> 
-                <Text style={styles.bannerText}>Banner Ad</Text>
-              </View>
-            )}
-          </View>
+        <View style={{ position: 'absolute', left: 0, right: 0, bottom: insets.bottom - 25, alignItems: 'center' }}>
+          <BannerAd unitId={BANNER_AD_UNIT_ID} size={BannerAdSize.BANNER} />
         </View>
       </View>
     </SafeAreaView>
@@ -180,7 +173,7 @@ const styles = StyleSheet.create({
   headerTitle: { flex: 1, textAlign: 'center', fontSize: 20, fontWeight: '700', color: brand },
   backButton: { borderRadius: 16, paddingVertical: 8, paddingHorizontal: 8, backgroundColor: '#E7F6E9' },
   backButtonPlaceholder: { width: 36 },
-  content: { padding: 16, paddingBottom: 140 },
+  content: { padding: 16, paddingBottom: 24 },
   metaRow: { flexDirection: 'row', justifyContent: 'center', marginBottom: 8 },
   meta: { fontSize: 14, color: '#1f2937' },
   metaDivider: { marginHorizontal: 8, color: '#9CA3AF' },
@@ -198,13 +191,10 @@ const styles = StyleSheet.create({
   primaryButtonBusy: { backgroundColor: '#89C989' },
   primaryButtonText: { color: '#ffffff', fontWeight: '700', fontSize: 14 },
   emptyText: { color: '#6B7280', marginBottom: 8 },
-  overlay: { position: 'absolute', left: 0, right: 0, top: 0, bottom: 88, backgroundColor: 'rgba(0,0,0,0.25)', alignItems: 'center', justifyContent: 'center' },
+  overlay: { position: 'absolute', left: 0, right: 0, top: 0, bottom: 0, backgroundColor: 'rgba(0,0,0,0.25)', alignItems: 'center', justifyContent: 'center' },
   overlayBox: { backgroundColor: '#ffffff', borderRadius: 8, padding: 16, alignItems: 'center' },
   overlayText: { marginTop: 8, fontSize: 16, fontWeight: '500', color: '#1f2937' },
-  bannerContainer: { position: 'absolute', left: 0, right: 0, bottom: 24, paddingTop: 8, paddingBottom: 16, backgroundColor: '#F8FAFC', borderTopWidth: 1, borderTopColor: '#E5E7EB' },
-  bannerInner: { alignItems: 'center', justifyContent: 'center' },
-  banner: { width: '100%', paddingHorizontal: 16, paddingVertical: 4, alignItems: 'center' },
-  bannerText: { color: '#9CA3AF', fontWeight: '600', fontSize: 12 },
+  
   mdList: { gap: 8 },
   mdH1: { fontSize: 22, fontWeight: '700', color: '#0da815ff' },
   mdH2: { fontSize: 18, fontWeight: '700', color: '#0d22a8ff' },

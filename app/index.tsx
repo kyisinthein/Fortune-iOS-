@@ -1,9 +1,12 @@
 import { BaziCalculator } from '@aharris02/bazi-calculator-by-alvamind';
 import DateTimePicker from '@react-native-community/datetimepicker';
-import Constants from 'expo-constants';
+ 
+import { BANNER_AD_UNIT_ID } from '@/constants/ads';
 import { useRouter } from 'expo-router';
 import React, { useState } from 'react';
-import { ActivityIndicator, Platform, SafeAreaView, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import { ActivityIndicator, Platform, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import { BannerAd, BannerAdSize } from 'react-native-google-mobile-ads';
+import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 
 type Gender = 'male' | 'female';
 type BaziResult = { dayMaster: string; strength: string };
@@ -65,9 +68,7 @@ export default function HomeScreen() {
   }
 
   const isBusy = loading !== 'none';
-  const bannerUnitId = process.env.EXPO_PUBLIC_ADMOB_BANNER_ID || 'ca-app-pub-3940256099942544/6300978111';
-  const canShowBanner = Constants.appOwnership !== 'expo';
-  const GoogleAds: any = canShowBanner ? require('react-native-google-mobile-ads') : null;
+  const insets = useSafeAreaInsets();
 
   return (
     <SafeAreaView style={styles.root}>
@@ -93,6 +94,9 @@ export default function HomeScreen() {
                 value={pickerDate ?? new Date()}
                 mode="date"
                 display={Platform.OS === 'ios' ? 'spinner' : 'default'}
+                themeVariant={Platform.OS === 'ios' ? 'light' : undefined}
+                textColor={Platform.OS === 'ios' ? '#1f2937' : undefined}
+                style={Platform.OS === 'ios' ? { height: 190 } : undefined}
                 onChange={(e, d) => {
                   if (Platform.OS !== 'ios') setShowPicker(false);
                   if (d) { setPickerDate(d); setBirthDate(fmt(d)); }
@@ -142,16 +146,8 @@ export default function HomeScreen() {
         </View>
       )}
 
-      <View style={styles.bannerContainer}>
-        <View style={styles.bannerInner}>
-          {canShowBanner && GoogleAds ? (
-            <GoogleAds.BannerAd unitId={bannerUnitId} size={GoogleAds.BannerAdSize.ADAPTIVE_BANNER} requestOptions={{ requestNonPersonalizedAdsOnly: true }} />
-          ) : (
-            <View style={styles.banner}> 
-              <Text style={styles.bannerText}>Banner Ad</Text>
-            </View>
-          )}
-        </View>
+      <View style={{ position: 'absolute', left: 0, right: 0, bottom: insets.bottom + 20, alignItems: 'center' }}>
+        <BannerAd unitId={BANNER_AD_UNIT_ID} size={BannerAdSize.BANNER} />
       </View>
     </SafeAreaView>
   );
@@ -159,7 +155,7 @@ export default function HomeScreen() {
 
 const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: '#20319343' },
-  content: { padding: 16, marginTop: 30, paddingBottom: 120 },
+  content: { padding: 16, marginTop: 30, paddingBottom: 24 },
   card: {
     backgroundColor: '#ffffff', borderRadius: 16, padding: 16, marginBottom: 16,
     shadowColor: '#000000', shadowOpacity: 0.1, shadowRadius: 10, shadowOffset: { width: 0, height: 4 }, elevation: 4,
@@ -191,11 +187,8 @@ const styles = StyleSheet.create({
   primaryButtonText: { color: '#ffffff', fontWeight: '700', fontSize: 16, alignSelf: 'center' },
   infoCard: { backgroundColor: '#ffffff', borderRadius: 16, borderWidth: 1, borderColor: '#e5e7eb', padding: 16 },
   infoText: { fontSize: 14, color: '#4b5563' },
-  overlay: { position: 'absolute', left: 0, right: 0, top: 0, bottom: 88, backgroundColor: 'rgba(0,0,0,0.25)', alignItems: 'center', justifyContent: 'center' },
+  overlay: { position: 'absolute', left: 0, right: 0, top: 0, bottom: 0, backgroundColor: 'rgba(0,0,0,0.25)', alignItems: 'center', justifyContent: 'center' },
   overlayBox: { backgroundColor: '#ffffff', borderRadius: 8, padding: 16, alignItems: 'center' },
   overlayText: { marginTop: 8, fontSize: 16, fontWeight: '500', color: '#1f2937' },
-  bannerContainer: { position: 'absolute', left: 0, right: 0, bottom: 24, paddingTop: 8, paddingBottom: 16, backgroundColor: '#F8FAFC', borderTopWidth: 1, borderTopColor: '#E5E7EB' },
-  bannerInner: { alignItems: 'center', justifyContent: 'center' },
-  banner: { width: '100%', paddingHorizontal: 16, paddingVertical: 4, alignItems: 'center' },
-  bannerText: { color: '#9CA3AF', fontWeight: '600', fontSize: 12 },
+  
 });

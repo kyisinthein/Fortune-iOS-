@@ -1,38 +1,10 @@
 {
   "react-native-google-mobile-ads": {
-    "android_app_id": "ca-app-pub-6368412009992703~5375110012",
-    "ios_app_id": "ca-app-pub-3940256099942544~1458002511",
-    "sk_ad_network_items": [
-      "cstr6suwn9.skadnetwork",
-      "4fzdc2evr5.skadnetwork",
-      "2fnua5tdw4.skadnetwork",
-      "ydx93a7ass.skadnetwork",
-      "p78axxw29g.skadnetwork",
-      "t38b2kh725.skadnetwork",
-      "7ug5zh24hu.skadnetwork",
-      "cg4yq2srnc.skadnetwork",
-      "v9wttpbfk9.skadnetwork",
-      "n38lu8286q.skadnetwork",
-      "wzmmz9fp6w.skadnetwork",
-      "su67r6k2v3.skadnetwork",
-      "3rd42ekr43.skadnetwork",
-      "c6k4g5qg8m.skadnetwork",
-      "f38h382jlk.skadnetwork",
-      "hs6bdukanm.skadnetwork",
-      "prcb7njmu6.skadnetwork",
-      "k6y2k7uwzr.skadnetwork",
-      "9t245vhmpl.skadnetwork",
-      "n689k5wls4.skadnetwork",
-      "289yp2p7wv.skadnetwork",
-      "m8dbw4sv7c.skadnetwork",
-      "k674qkevps.skadnetwork",
-      "5l3tpt7t6e.skadnetwork"
-    ]
+    "ios_app_id": "ca-app-pub-6368412009992703~8480495940"
   },
   "expo": {
     "name": "Fortune",
     "slug": "Fortune",
-    "owner": "winmoe",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
@@ -44,8 +16,9 @@
       "bundleIdentifier": "com.workify.fortune",
       "buildNumber": "1",
       "infoPlist": {
-        "NSUserTrackingUsageDescription": "This identifier is used to deliver relevant ads.",
-        "ITSAppUsesNonExemptEncryption": false
+        "ITSAppUsesNonExemptEncryption": false,
+        "GADApplicationIdentifier": "ca-app-pub-6368412009992703~8480495940",
+        "NSUserTrackingUsageDescription": "Your data may be used to provide you a better ads experience."
       }
     },
     "android": {
@@ -66,7 +39,6 @@
     },
     "plugins": [
       "expo-router",
-      "react-native-google-mobile-ads",
       [
         "expo-build-properties",
         {
@@ -95,8 +67,9 @@
     "extra": {
       "router": {},
       "eas": {
-        "projectId": "a47c617d-7faa-48d1-82fc-3ad129910b93"
+        "projectId": "e45bf4a3-a3fc-42cf-b0c4-e985abed1ed0"
       }
-    }
+    },
+    "owner": "fortunai"
   }
 }
